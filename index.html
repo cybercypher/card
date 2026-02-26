@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Vinay Malkani — SVP, Government | Innodata</title>
+<meta name="description" content="Digital business card for Vinay Malkani, SVP of Government at Innodata.">
+<meta name="theme-color" content="#0a0a0f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  :root {
+    --bg-primary: #0a0a0f;
+    --bg-card: #111118;
+    --bg-elevated: #1a1a24;
+    --bg-hover: #22222e;
+    --accent: #4f8cff;
+    --accent-glow: rgba(79, 140, 255, 0.15);
+    --accent-bright: #6da3ff;
+    --text-primary: #eaeaf0;
+    --text-secondary: #8888a0;
+    --text-muted: #55556a;
+    --border: rgba(255,255,255,0.06);
+    --border-accent: rgba(79,140,255,0.25);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: calc(20px + var(--safe-top)) 20px calc(20px + var(--safe-bottom));
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Ambient background glow */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -40%;
+    left: -20%;
+    width: 80%;
+    height: 80%;
+    background: radial-gradient(ellipse, rgba(79,140,255,0.04) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    bottom: -30%;
+    right: -20%;
+    width: 70%;
+    height: 70%;
+    background: radial-gradient(ellipse, rgba(100,60,255,0.03) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .card-wrapper {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 420px;
+    animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+  }
+
+  /* Top accent bar */
+  .card-accent-bar {
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), #7c5cff, var(--accent));
+    background-size: 200% 100%;
+    animation: shimmer 4s ease-in-out infinite;
+  }
+
+  @keyframes shimmer {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  .card-body {
+    padding: 36px 32px 28px;
+  }
+
+  /* Profile section */
+  .profile {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 28px;
+  }
+
+  .avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), #7c5cff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 26px;
+    color: #fff;
+    flex-shrink: 0;
+    box-shadow: 0 0 0 3px var(--bg-card), 0 0 0 5px rgba(79,140,255,0.2);
+  }
+
+  .profile-info h1 {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: -0.3px;
+    line-height: 1.2;
+    color: var(--text-primary);
+  }
+
+  .profile-info .title {
+    font-size: 14px;
+    color: var(--accent-bright);
+    font-weight: 500;
+    margin-top: 4px;
+  }
+
+  .profile-info .company {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-top: 2px;
+  }
+
+  /* Tagline */
+  .tagline {
+    background: var(--accent-glow);
+    border: 1px solid var(--border-accent);
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .tagline-icon { font-size: 16px; flex-shrink: 0; }
+
+  .tagline-text {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--accent-bright);
+    letter-spacing: 0.3px;
+  }
+
+  /* Contact links */
+  .contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 28px;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    color: var(--text-primary);
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .contact-item:hover, .contact-item:active {
+    background: var(--bg-hover);
+    border-color: var(--border);
+  }
+
+  .contact-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--bg-elevated);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+  }
+
+  .contact-item:hover .contact-icon {
+    background: var(--accent-glow);
+    border: 1px solid var(--border-accent);
+  }
+
+  .contact-icon svg {
+    width: 18px;
+    height: 18px;
+    stroke: var(--accent);
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .contact-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    font-weight: 500;
+  }
+
+  .contact-value {
+    font-size: 14.5px;
+    font-weight: 500;
+    margin-top: 1px;
+  }
+
+  /* Actions */
+  .actions {
+    display: flex;
+    gap: 10px;
+  }
+
+  .btn {
+    flex: 1;
+    padding: 14px 16px;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.25s ease;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(79,140,255,0.3);
+  }
+
+  .btn-primary:hover {
+    background: var(--accent-bright);
+    box-shadow: 0 4px 28px rgba(79,140,255,0.4);
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+  }
+
+  .btn-secondary:hover {
+    background: var(--bg-hover);
+    border-color: rgba(255,255,255,0.1);
+    transform: translateY(-1px);
+  }
+
+  .btn svg {
+    width: 17px;
+    height: 17px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* QR Section */
+  .qr-section {
+    border-top: 1px solid var(--border);
+    padding: 24px 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .qr-toggle {
+    font-size: 13px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    transition: color 0.2s;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .qr-toggle:hover { color: var(--text-primary); }
+
+  .qr-toggle svg {
+    width: 16px;
+    height: 16px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    transition: transform 0.3s ease;
+  }
+
+  .qr-toggle.open svg { transform: rotate(180deg); }
+
+  .qr-container {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s;
+    opacity: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .qr-container.visible {
+    max-height: 280px;
+    opacity: 1;
+  }
+
+  #qrcode {
+    background: #fff;
+    padding: 14px;
+    border-radius: 12px;
+  }
+
+  #qrcode img, #qrcode canvas { display: block; border-radius: 4px; }
+
+  .qr-hint { font-size: 12px; color: var(--text-muted); }
+
+  /* Install banner */
+  .install-banner {
+    border-top: 1px solid var(--border);
+    padding: 16px 32px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .install-banner.show { display: flex; }
+
+  .install-btn {
+    background: none;
+    border: 1px solid var(--border-accent);
+    color: var(--accent-bright);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 20px;
+    border-radius: 100px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .install-btn:hover {
+    background: var(--accent-glow);
+  }
+
+  .install-btn svg {
+    width: 15px;
+    height: 15px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+  }
+
+  /* Footer */
+  .card-footer {
+    text-align: center;
+    padding: 0 32px 20px;
+    font-size: 11.5px;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+  }
+
+  .card-footer a {
+    color: var(--text-secondary);
+    text-decoration: none;
+  }
+
+  /* Toast notification */
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-accent);
+    color: var(--text-primary);
+    padding: 12px 24px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 500;
+    opacity: 0;
+    transition: all 0.3s ease;
+    pointer-events: none;
+    z-index: 100;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  @media (max-width: 460px) {
+    .card-body { padding: 28px 22px 22px; }
+    .qr-section { padding: 20px 22px; }
+    .install-banner { padding: 14px 22px; }
+    .card-footer { padding: 0 22px 16px; }
+    .profile-info h1 { font-size: 20px; }
+    .actions { flex-direction: column; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="card-wrapper">
+  <div class="card">
+    <div class="card-accent-bar"></div>
+
+    <div class="card-body">
+      <div class="profile">
+        <div class="avatar">VM</div>
+        <div class="profile-info">
+          <h1>Vinay Malkani</h1>
+          <div class="title">SVP, Government</div>
+          <div class="company">Innodata</div>
+        </div>
+      </div>
+
+      <div class="tagline">
+        <span class="tagline-icon">◆</span>
+        <span class="tagline-text">Mission-Ready AI &amp; Data</span>
+      </div>
+
+      <div class="contact-list">
+        <a href="mailto:vmalkani1@innodata.com" class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 4L12 13 2 4"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-value">vmalkani1@innodata.com</div>
+          </div>
+        </a>
+
+        <a href="tel:+14155041509" class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">Phone</div>
+            <div class="contact-value">(415) 504-1509</div>
+          </div>
+        </a>
+
+        <a href="https://www.linkedin.com/in/vinaymalkani/" target="_blank" rel="noopener" class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">LinkedIn</div>
+            <div class="contact-value">vinaymalkani</div>
+          </div>
+        </a>
+
+        <a href="https://innodata.com/federal/" target="_blank" rel="noopener" class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">Website</div>
+            <div class="contact-value">innodata.com/federal</div>
+          </div>
+        </a>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" onclick="downloadVCard()">
+          <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Save Contact
+        </button>
+        <button class="btn btn-secondary" onclick="shareCard()">
+          <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          Share
+        </button>
+      </div>
+    </div>
+
+    <!-- QR Code Section -->
+    <div class="qr-section">
+      <button class="qr-toggle" onclick="toggleQR(this)">
+        <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        Show QR Code
+      </button>
+      <div class="qr-container" id="qr-container">
+        <div id="qrcode"></div>
+        <div class="qr-hint">Scan to view this card</div>
+      </div>
+    </div>
+
+    <!-- Install PWA Banner -->
+    <div class="install-banner" id="install-banner">
+      <button class="install-btn" id="install-btn" onclick="installPWA()">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Add to Home Screen
+      </button>
+    </div>
+
+    <div class="card-footer">
+      <a href="https://innodata.com/federal/">INNODATA FEDERAL</a>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ── vCard Data ──
+const vCardData = [
+  'BEGIN:VCARD',
+  'VERSION:3.0',
+  'N:Malkani;Vinay;;;',
+  'FN:Vinay Malkani',
+  'ORG:Innodata',
+  'TITLE:SVP, Government',
+  'TEL;TYPE=CELL:+14155041509',
+  'EMAIL;TYPE=INTERNET:vmalkani1@innodata.com',
+  'URL:https://innodata.com/federal/',
+  'URL;TYPE=LinkedIn:https://www.linkedin.com/in/vinaymalkani/',
+  'NOTE:Mission-Ready AI & Data',
+  'END:VCARD'
+].join('\r\n');
+
+// ── Download vCard ──
+function downloadVCard() {
+  const blob = new Blob([vCardData], { type: 'text/vcard;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'Vinay_Malkani.vcf';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast('Contact file downloaded');
+}
+
+// ── Share ──
+async function shareCard() {
+  const shareData = {
+    title: 'Vinay Malkani — Innodata',
+    text: 'Vinay Malkani | SVP, Government at Innodata\nMission-Ready AI & Data',
+    url: window.location.href
+  };
+  if (navigator.share) {
+    try { await navigator.share(shareData); }
+    catch (e) { if (e.name !== 'AbortError') fallbackCopy(); }
+  } else {
+    fallbackCopy();
+  }
+}
+
+function fallbackCopy() {
+  const text = 'Vinay Malkani | SVP, Government at Innodata\n(415) 504-1509 | vmalkani1@innodata.com\nhttps://www.linkedin.com/in/vinaymalkani/\nhttps://innodata.com/federal/';
+  navigator.clipboard.writeText(text).then(() => {
+    showToast('Contact info copied to clipboard');
+  }).catch(() => {
+    showToast('Could not copy — try long-pressing to select text');
+  });
+}
+
+// ── QR Toggle ──
+let qrGenerated = false;
+function toggleQR(btn) {
+  const container = document.getElementById('qr-container');
+  const isOpen = container.classList.contains('visible');
+  if (!isOpen) {
+    container.classList.add('visible');
+    btn.classList.add('open');
+    btn.innerHTML = '<svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg> Hide QR Code';
+    if (!qrGenerated) {
+      new QRCode(document.getElementById('qrcode'), {
+        text: window.location.href,
+        width: 180,
+        height: 180,
+        colorDark: '#111118',
+        colorLight: '#ffffff',
+        correctLevel: QRCode.CorrectLevel.M
+      });
+      qrGenerated = true;
+    }
+  } else {
+    container.classList.remove('visible');
+    btn.classList.remove('open');
+    btn.innerHTML = '<svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg> Show QR Code';
+  }
+}
+
+// ── PWA Install ──
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  document.getElementById('install-banner').classList.add('show');
+});
+
+function installPWA() {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then((choice) => {
+      if (choice.outcome === 'accepted') {
+        showToast('Card added to home screen!');
+        document.getElementById('install-banner').classList.remove('show');
+      }
+      deferredPrompt = null;
+    });
+  }
+}
+
+window.addEventListener('appinstalled', () => {
+  document.getElementById('install-banner').classList.remove('show');
+  showToast('Installed! Find the card on your home screen.');
+});
+
+// ── Service Worker ──
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').catch(err => console.log('SW registration failed:', err));
+}
+
+// ── Toast ──
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2500);
+}
+</script>
+
+</body>
+</html>
